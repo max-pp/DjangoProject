@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}CRM{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'crm:client_list' %}">Clients</a> |
+    <a href="{% url 'crm:deal_list' %}">Deals</a> |
+    <a href="/admin/">Admin</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "crm/base.html" %}
+{% block title %}Client{% endblock %}
+{% block content %}
+<h1>{{ client.name }}</h1>
+<p>Phone: {{ client.phone }}</p>
+<p>Email: {{ client.email }}</p>
+
+<p>
+  <a href="{% url 'crm:client_edit' client.pk %}">Edit</a> |
+  <a href="{% url 'crm:client_delete' client.pk %}">Delete</a>
+</p>
+
+<hr>
+<h2>Deals</h2>
+<p><a href="{% url 'crm:deal_create' %}?client={{ client.pk }}">+ Create deal for this client</a></p>
+
+{% if client.deals.all %}
+  <ul>
+    {% for d in client.deals.all %}
+      <li>
+        <a href="{% url 'crm:deal_detail' d.pk %}">{{ d.title }}</a>
+        — {{ d.get_status_display }} — {{ d.amount }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No deals yet.</p>
+{% endif %}
+{% endblock %}

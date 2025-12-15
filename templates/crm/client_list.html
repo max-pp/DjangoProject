@@ -1,0 +1,41 @@
+{% extends "crm/base.html" %}
+{% block title %}Clients{% endblock %}
+{% block content %}
+<h1>Clients</h1>
+
+<form method="get">
+  <input type="text" name="q" placeholder="Search by name / phone / email" value="{{ request.GET.q|default:'' }}">
+  <button type="submit">Search</button>
+  <a href="{% url 'crm:client_list' %}">Reset</a>
+</form>
+
+<p><a href="{% url 'crm:client_create' %}">+ Create client</a></p>
+
+{% if clients %}
+  <ul>
+    {% for c in clients %}
+      <li>
+        <a href="{% url 'crm:client_detail' c.pk %}">{{ c.name }}</a>
+        — {{ c.phone }} — {{ c.email }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <div>
+      {% if page_obj.has_previous %}
+        <a href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">Prev</a>
+      {% endif %}
+
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+      {% if page_obj.has_next %}
+        <a href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+{% else %}
+  <p>No clients found.</p>
+{% endif %}
+{% endblock %}

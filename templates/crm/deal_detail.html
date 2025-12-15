@@ -1,0 +1,38 @@
+{% extends "crm/base.html" %}
+{% block title %}Deal{% endblock %}
+{% block content %}
+<h1>{{ deal.title }}</h1>
+<p>Client: <a href="{% url 'crm:client_detail' deal.client.pk %}">{{ deal.client.name }}</a></p>
+<p>Status: {{ deal.get_status_display }}</p>
+<p>Amount: {{ deal.amount }}</p>
+
+<p>
+  <a href="{% url 'crm:deal_edit' deal.pk %}">Edit</a> |
+  <a href="{% url 'crm:deal_delete' deal.pk %}">Delete</a>
+</p>
+
+<hr>
+<h2>Notes</h2>
+
+<form method="post" action="{% url 'crm:note_create_on_deal' deal.pk %}">
+  {% csrf_token %}
+  {{ note_form.as_p }}
+  <button type="submit">Add note</button>
+</form>
+
+{% if notes %}
+  <ul>
+    {% for n in notes %}
+      <li>
+        <small>{{ n.created_at }}</small><br>
+        {{ n.text|linebreaksbr }}
+        <br>
+        <a href="{% url 'crm:note_edit' n.pk %}">Edit</a> |
+        <a href="{% url 'crm:note_delete' n.pk %}">Delete</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No notes yet.</p>
+{% endif %}
+{% endblock %}
